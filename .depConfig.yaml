@@ -1,4 +1,4 @@
 helmDepSpecs:
-    - manifests/chart/{{template-agent}}
+    - manifests/chart/fun-test-agent
 pythonDepSpecs:
     - requirements.txt

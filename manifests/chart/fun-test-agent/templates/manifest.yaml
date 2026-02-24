@@ -1,0 +1,76 @@
+{{- template "common.configmap" (list . "fun-test-agent.configmap") -}}
+{{- define "fun-test-agent.configmap" -}}
+{{- end }}
+
+---
+{{ template "common.secret" (list . "fun-test-agent.secret") -}}
+{{- define "fun-test-agent.secret" -}}
+{{- end }}
+---
+
+{{ template "common.serviceaccount" (list . "fun-test-agent.serviceaccount" ) -}}
+{{- define "fun-test-agent.serviceaccount" -}}
+{{- end }}
+
+---
+{{ template "common.networkpolicy" (list . "fun-test-agent.networkpolicy") -}}
+{{- define "fun-test-agent.networkpolicy" -}}
+{{- end }}
+
+---
+{{ template "common.sealedsecret" (list . "fun-test-agent.sealedsecret") -}}
+{{- define "fun-test-agent.sealedsecret" -}}
+{{- end }}
+
+---
+
+{{ template "common.service" (list . "fun-test-agent.service") -}}
+{{- define "fun-test-agent.service" -}}
+{{- end }}
+
+---
+{{ template "common.deployment" (list . "fun-test-agent.deployment") -}}
+{{- define "fun-test-agent.deployment" -}}
+metadata:
+  name: {{ template "common.fullname" . }}
+  labels:
+    qlik.encryption: "true"
+  annotations:
+    qlik.encryption.service: '{ "serviceS2SName": "fun-test-agent", "serviceDisplayName": "fun-test-agent", "serviceEncryptionContext": "fun-test-agent" }'
+spec:
+  template:
+    spec:
+      containers:
+        -
+{{ include "common.container" (list (set . "container" .Values.deployment.container) "fun-test-agent.deployment.container") | indent 8 }}
+{{- end }}
+
+
+{{- define "fun-test-agent.deployment.container" -}}
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: http
+ports:
+  - name: http
+    containerPort: {{ .Values.service.port }}
+    protocol: TCP
+{{- end }}
+---
+{{ template "common.keyrequest" (list . "fun-test-agent.keyrequest") -}}
+{{- define "fun-test-agent.keyrequest" -}}
+{{- end }}
+
+---
+{{ template "common.keyssecret" (list . "fun-test-agent.keyssecret") -}}
+{{- define "fun-test-agent.keyssecret" -}}
+{{- end }}
+
+---
+{{ template "common.hpa" (list . "fun-test-agent.hpa") -}}
+{{- define "fun-test-agent.hpa" -}}
+{{- end }}
